@@ -1,44 +1,43 @@
-# Syncthing-Lite for Android
+# SyncShelf for Android
 
-[![MPLv2 License](https://img.shields.io/badge/license-MPLv2-blue.svg?style=flat-square)](https://www.mozilla.org/MPL/2.0/)
-<a href="https://github.com/researchxxl/syncthing-lite/releases/latest" alt="GitHub release"><img src="https://img.shields.io/github/v/release/researchxxl/syncthing-lite" /></a>
-<a href="https://f-droid.org/packages/com.github.catfriend1.syncthinglite" alt="F-Droid release"><img src="https://img.shields.io/f-droid/v/com.github.catfriend1.syncthinglite.svg" /></a>
-<a href="https://tooomm.github.io/github-release-stats/?username=researchxxl&repository=syncthing-lite" alt="GitHub Stats"><img src="https://img.shields.io/github/downloads/researchxxl/syncthing-lite/total.svg" /></a>
-<a href="https://hosted.weblate.org/projects/syncthing/android/catfriend1/"><img src="https://hosted.weblate.org/widget/syncthing/android/catfriend1/lite-stringsxml/svg-badge.svg" alt="Translation status" /></a>
-[![Build App](https://github.com/researchxxl/syncthing-lite/actions/workflows/build-app.yaml/badge.svg)](https://github.com/researchxxl/syncthing-lite/actions/workflows/build-app.yaml)
+Browse files on your Syncthing devices without copying a whole library to your phone. Open a PDF, save a folder for later, or sync just the directories you choose.
 
-⚡ Revival of the app which was abandoned years ago. Let's discuss it on [Syncthing-Forum](https://forum.syncthing.net/).
+[Download the signed APK](https://github.com/Soliman-Elhassanein/syncshelf-android/releases/latest) · [User guide](GUIDE.md) · [Build and contribute](CONTRIBUTING.md)
 
-✅ Safety warning: Please always ensure that you have backed up your data by other means and that this backup is up to date before using this app. The app is still in early development.
+**Early release · Android 11 or newer · ARM64**
+SyncShelf is an independent community client. It supports one Syncthing peer and multiple shares. Try a disposable folder before syncing important files. Keep independent backups.
 
-⚠️ We assume no liability for data corruption or loss, although we make every effort to deliver quality.
+## Connect your first folder
 
-This is an Android app which you can use as a client to access [Syncthing][1] shares offered by remote devices. It works similar to file sharing apps  accessing their server. 
+1. Install the APK and open SyncShelf. Copy the phone ID. On your server or computer, add it as a remote device and share a folder with it.
+2. On that peer, use **Actions → Show ID**. Paste the ID into SyncShelf. Use **dynamic** for Syncthing discovery or specify a direct address such as `tcp://host:22000`. Save the server.
+3. Tap **Add folder**. Enter the exact folder ID. For a Receive Encrypted peer, supply the folder password from a trusted device. For an ordinary share, only choose **Trusted server** if the peer may read these files.
+4. Open **Browse**. New folders start in **Browse only**. Long-press an item to download it. Select **Sync settings** to change how each share behaves.
 
-This is a client-oriented implementation, designed to work online by downloading and uploading files from an active device on the network instead of synchronizing a local copy of the entire folder. Due to that, you will see a sync progress of 0% at other devices which is expected. This is useful for devices where you don't want to download the entire contents of a shared folder. For example, mobile devices with limited storage available where you like to access a syncthing shared folder. This is quite different from the way the [Syncthing-Fork][2] app works.
+The peer ID locks after adding a folder. This release has no in-app account switcher. It installs independently of other Syncthing clients and does not import their identities. Never sync the same local directory with two clients.
 
-Please note that for technical reasons you can't reconnect via relay connection for some minutes after the app was closed. This may happen due to removing from the recent apps list, force close or an interrupted connection to remote device. More info about Syncthing's behaviour can be found on this [ticket](https://github.com/syncthing/syncthing/issues/5224).
+## Choose how each folder works
 
-This constraint does not apply for connections directly established through the local network.
+| Mode | Behavior |
+| --- | --- |
+| Browse only | Open files and download copies without sending changes |
+| On demand | Also upload, create folders and confirm shared deletions |
+| Download only | Receive changes and deletions from the peer |
+| Upload only | Publish local changes and deletions |
+| Bidirectional | Sync edits and deletions in both directions |
+| Disabled | Stop transfers and keep local copies |
 
-## Translations
+For automatic sync, Android schedules periodic jobs. Wi-Fi restrictions are configurable per share. The **+** menu is available in writable modes. **Delete from phone** removes copies downloaded by SyncShelf. **Delete from shared folder** can remove data on other devices.
 
-The project is translated on [Weblate](https://hosted.weblate.org/projects/syncthing/android/catfriend1/lite-stringsxml/).
+## Privacy and limitations
 
-## Acknowledgments
+* Dynamic discovery can announce your device ID and network addresses to Syncthing services. A direct server address disables discovery, NAT traversal and relays. No SyncShelf account is required.
+* Browsing and exporting work without broad storage access. Editable folder sync requires Android’s All files access. Synced files and downloaded copies are decrypted on the phone. Other viewers can retain copies.
+* Share names, indexes and device keys live in app storage. A crash can leave temporary plaintext until cleanup. Clearing app data removes the local identity. Read the [storage and transfer notes](GUIDE.md) before enabling writes.
+* One active transfer session at a time. Shared deletions may need temporary space for the selected data. The file picker or Android lifecycle can interrupt transfers. Check the peer before retrying.
 
-This project was forked from [syncthing/syncthing-lite](https://github.com/syncthing/syncthing-lite).
+## Project and license
 
-Special thanks to the former maintainers:
+This fork started from [Syncthing-Lite](https://github.com/researchxxl/syncthing-lite). The **syncshelf** branch contains the standalone app. The **main** branch preserves the upstream baseline. Please target **syncshelf** with pull requests.
 
-- [Catfriend1](https://github.com/Catfriend1)
-- [l-jonas](https://github.com/l-jonas)
-- [nutomic](https://github.com/nutomic)
-- [davide-imbriaco](https://github.com/davide-imbriaco)
-
-## License
-All code is licensed under the [MPLv2 License][3].
-
-[1]: https://syncthing.net/
-[2]: https://github.com/researchxxl/syncthing-android
-[3]: LICENSE
+SyncShelf’s original code is [MIT licensed](LICENSE). The APK bundles a separate [Syncthing](https://syncthing.net/) executable under MPL 2.0. See [notices and corresponding source](NOTICE.md). SyncShelf is independently maintained and has no official affiliation with the Syncthing project.
