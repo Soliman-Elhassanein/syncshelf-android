@@ -1,4 +1,0 @@
-<resources>
-    <dimen name="appIntroBottomBarHeight">70dp</dimen>
-    <dimen name="appIntroButtonMinWidth">130dp</dimen>
-</resources>
